@@ -16,4 +16,4 @@ A C++ program to manage a cryptocurrency portfolio. Users can add, view, remove,
 
 ## Future Plans
 - Better UI to make it feel more fluid
-- Adding a API for real time data of crypto# Crypto-Portfolio-Tracker-
+- Adding a API for real time data of crypto
