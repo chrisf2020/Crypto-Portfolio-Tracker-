@@ -9,7 +9,6 @@
 /*   Header for main.cpp and link with Portfolio.cpp.                    */
 /*   Requires: Crypto.h                                                  */
 /*************************************************************************/
- 
 
 #ifndef PORTFOLIO_H
 #define PORTFOLIO_H
@@ -18,9 +17,12 @@
 #include <string>
 #include "Crypto.h"
 
+using namespace std;   
+
 class Portfolio {
 private:
-    std::vector<Crypto> holdings;  // stores all the user's cryptos
+    // stores all the user's cryptos
+    vector<Crypto> holdings;
 
 public:
     // adds a crypto to the portfolio
@@ -29,17 +31,17 @@ public:
     // shows all cryptos and the total portfolio value
     void display() const;
 
-    // gets the total usd value of everything in the portfolio
+    // gets the total USD value of everything in the portfolio
     double totalValue() const;
 
-    // removes a crypto by its symbol (like btc)
-    bool removeCrypto(const std::string& symbol);
+    // removes a crypto by its symbol (like "btc")
+    bool removeCrypto(const string& symbol);
 
-    // saves portfolio data to a text file (csv format)
-    bool saveToFile(const std::string& filename) const;
+    // saves portfolio data to a text file (csv-style)
+    bool saveToFile(const string& filename) const;
 
     // loads portfolio data from a text file
-    bool loadFromFile(const std::string& filename);
+    bool loadFromFile(const string& filename);
 };
 
-#endif // portfolio_h
+#endif

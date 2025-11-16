@@ -23,8 +23,7 @@ void Portfolio::addCrypto(const Crypto& c) {
     holdings.push_back(c);
 }
 
-// shows everything in the portfolio
-// prints name, symbol, amount, price, and total value
+// shows everything in the portfolio prints name, symbol, amount, price, and total value
 void Portfolio::display() const {
     cout << "your portfolio:\n";
     for (int i = 0; i < holdings.size(); i++) {
@@ -36,8 +35,7 @@ void Portfolio::display() const {
     cout << "total portfolio value: $" << totalValue() << endl;
 }
 
-// removes a crypto if the symbol matches (like btc or eth)
-// returns true if it was found and deleted 
+// removes a crypto if the symbol matches (like btc or eth) 
 bool Portfolio::removeCrypto(const string& symbol) {
     for (int i = 0; i < holdings.size(); i++) {
         if (holdings[i].symbol == symbol) {
@@ -45,7 +43,7 @@ bool Portfolio::removeCrypto(const string& symbol) {
             return true;
         }
     }
-    return false; // didn’t find it
+    return false; 
 }
 
 // adds up how much the whole portfolio is worth
@@ -57,8 +55,7 @@ double Portfolio::totalValue() const {
     return total;
 }
 
-// saves portfolio info to a text file (csv style)
-// each line is: name,symbol,quantity,price
+// saves portfolio info to a text file (csv style) each line is: name,symbol,quantity,price
 bool Portfolio::saveToFile(const string& filename) const {
     ofstream out(filename);
     if (!out.is_open()) return false;
@@ -73,13 +70,12 @@ bool Portfolio::saveToFile(const string& filename) const {
     return true;
 }
 
-// loads portfolio data back from a file
-// reads each line, splits it by commas, then rebuilds the crypto objects
+// loads portfolio data back from a file reads each line, splits it by commas, then rebuilds objects
 bool Portfolio::loadFromFile(const string& filename) {
     ifstream in(filename);
     if (!in.is_open()) return false;
 
-    holdings.clear(); // wipe old data first
+    holdings.clear(); 
     string line;
 
     while (getline(in, line)) {

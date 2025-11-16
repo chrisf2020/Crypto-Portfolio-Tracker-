@@ -19,12 +19,14 @@
 using namespace std;
 
 int main() {
-    Portfolio myPortfolio; // keeps track of all the user's cryptos
-    int choice;            // stores the user’s menu selection
+    // keeps track of all the user's cryptos
+    Portfolio myPortfolio; 
+    // stores the user’s menu selection
+    int choice;            
 
     while (true) {
         // show the main menu
-        cout << "\n=== crypto portfolio menu ===\n";
+        cout << "\nCrypto Portfolio Menu \n";
         cout << "1. Add a crypto\n";
         cout << "2. View portfolio\n";
         cout << "3. Remove a crypto\n";
@@ -33,15 +35,16 @@ int main() {
         cout << "6. Exit\n";
         cout << "Enter your choice: ";
         cin >> choice;
+        cout << endl;
 
         switch (choice) {
             case 1: {
-                // add a new crypto
+                //add a new crypto
                 string name, symbol;
                 double quantity, price;
 
                 cout << "enter coin name: ";
-                cin >> ws; // clears any leftover newline
+                cin >> ws; 
                 getline(cin, name);
 
                 cout << "enter symbol (like btc or eth): ";
@@ -67,7 +70,7 @@ int main() {
                 break;
 
             case 3: {
-                // remove a crypto using its symbol
+                // remove acrypto using its symbol
                 string symbol;
                 cout << "enter symbol of crypto to remove: ";
                 cin >> symbol;
@@ -96,12 +99,12 @@ int main() {
                 break;
 
             case 6:
-                // exit the program
+                // exit program
                 cout << "Goodbye.\n";
                 return 0;
 
             default:
-                // handles invalid input
+                // erorr handling for input
                 cout << "invalid choice, try again.\n";
                 break;
         }
